@@ -55,6 +55,7 @@ git push -u origin main
 2. أضف:
    - `DISCORD_TOKEN`: ضع Discord Token الخاص بك
    - `GROQ_API_KEY`: ضع Groq API Key الخاص بك
+   - `CHANNEL_ID`: ضع معرّف القناة التي تريد أن يرد البوت فيها (اختياري - إذا تركته فارغاً سيرد في جميع القنوات)
 
 ---
 

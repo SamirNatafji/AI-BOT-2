@@ -16,6 +16,9 @@ bot = discord.Client(intents=intents)
 # إعداد Groq API
 client = Groq(api_key=os.getenv('GROQ_API_KEY'))
 
+# الحصول على Channel ID من متغيرات البيئة
+CHANNEL_ID = int(os.getenv('CHANNEL_ID', 0)) if os.getenv('CHANNEL_ID') else None
+
 # قاموس لتتبع وقت آخر استخدام لكل مستخدم (لمنع السبام)
 cooldowns = {}
 processing = set()  # لتتبع الرسائل المعالجة
@@ -36,6 +39,10 @@ async def on_ready():
 async def on_message(message):
     # تجاهل الرسائل من البوتات الأخرى
     if message.author.bot:
+        return
+
+    # التحقق من أن الرسالة في الـ Channel المحدد (إذا كان معرفاً)
+    if CHANNEL_ID and message.channel.id != CHANNEL_ID:
         return
 
     # منع معالجة نفس الرسالة مرتين
